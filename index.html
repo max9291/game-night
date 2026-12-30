@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f3bfd3">
+<title>Game Night</title>
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+  <h1>Game Night</h1>
+  <p>Pick a game. You only need one phone.</p>
+  <nav id="games" class="stack" aria-label="Games"></nav>
+  <p class="empty">Space for the next game.</p>
+</main>
+<script>
+// Add a game: make its folder, then add a line here.
+const GAMES = [
+  { name: "Imposter", path: "imposter/index.html", icon: "icon.svg", about: "Also known as Mr. White. Everyone knows the word except one of you. 3 to 16 players." },
+  { name: "Fake Number", path: "range/index.html", icon: "range/icon.svg", color: "#5b2a86", about: "Everyone answers the same question with a number. One of you never saw the question, only a range. 3 to 16 players." }
+];
+for (const g of GAMES) {
+  const a = document.createElement("a");
+  a.className = "game"; a.href = g.path;
+  if (g.color) a.style.background = g.color;
+  const img = Object.assign(document.createElement("img"), { src: g.icon, alt: "", width: 112 });
+  img.style.marginBottom = "auto";
+  const h = Object.assign(document.createElement("h2"), { textContent: g.name });
+  const p = Object.assign(document.createElement("p"), { textContent: g.about });
+  const go = Object.assign(document.createElement("span"), { className: "go", textContent: "Play" });
+  a.append(img, h, p, go);
+  document.getElementById("games").append(a);
+}
+</script>
+</body>
+</html>
